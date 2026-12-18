@@ -68,8 +68,8 @@ Individual parameters are lognormal, `P_i = P_pop * exp(eta_i)`.
 
 | model | covariates | AIC | OFV |
 |---|---|---|---|
-| base | none | | |
-| weight on V and CL | wt | | |
+| base | none | 766.9 | 285.6 |
+| weight on V and CL | wt | 682.6 | 201.3 |
 
 The random effects of `CL` and `V` of the base model showed a trend with body weight, so weight was added on both, normalised to 70 kg. The exponents were fixed to the allometric values, 1 on a volume and 0.75 on a clearance. Estimating the exponent on `CL` gave 0.6 with a confidence interval that includes 0.75 and a drop in objective function of about 4, which is borderline for one extra parameter, so with 32 subjects the theoretical value was preferred.
 
@@ -81,7 +81,7 @@ Age was not retained: few subjects are over 40 and the apparent direction was no
 |---|---|---|---|
 | direct Emax | 1832.0 | 1395.7 | 12.4% |
 | turnover | 1469.0 | 1028.6 | 3.9% |
-| turnover, eta.IC50/eta.kout correlated | 1465.6 | 1023.2 | |
+| turnover, eta.IC50/eta.kout correlated | 1465.6 | 1023.2 | 3.9% |
 
 The turnover model is a large improvement, as expected from the shape of the data.
 
