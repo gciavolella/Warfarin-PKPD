@@ -132,25 +132,27 @@ Between-subject variability is larger on `IC50` (around 49%) than on clearance, 
 
 ## Project files
 
-| file | content |
-|---|---|
-| `01_exploration.R` | data description, concentration and effect over time, concentration/effect loops |
-| `model_pk.R` | PK model definitions |
-| `02_fit_pk_model.R` | PK estimation, model comparison, covariate check |
-| `model_pd.R` | PD model definitions (direct, turnover, turnover with correlation) |
-| `03_fit_pd_model.R` | PD estimation, model comparison, covariate check |
-| `04_vpc.R` | visual predictive checks and individual fits |
-| `05_dose_simulation.R` | virtual population and simulation of daily doses |
-| `utils.R` | helper functions for saving results and plotting random effects |
+The R scripts are in the Code/ folder. 
+- `01_exploration.R` : data description, concentration and effect over time, concentration/effect loops 
+- `model_pk.R` : PK model definitions 
+- `02_fit_pk_model.R` : PK estimation, model comparison, covariate check 
+- `model_pd.R` : PD model definitions (direct, turnover, turnover with correlation) 
+- `03_fit_pd_model.R` : PD estimation, model comparison, covariate check 
+- `04_vpc.R` : visual predictive checks and individual fits 
+- `05_dose_simulation.R` : virtual population and simulation of daily doses 
+- `utils.R` : helper functions for saving results and plotting random effects 
 
 Each script creates its own output folders (`figures/`, `results_pk/`, `results_pd/`, `results_sim/`) next to the scripts. Scripts 03, 04 and 05 read the saved fits, so they must be run in order.
 
-## How to run
+## Run project
+
+The code was run with R version 4.6.2 and nlmixr2 7.0.1. Install the packages with:
 
 ```r
-install.packages("nlmixr2")   # pulls rxode2 and nlmixr2data
-# a Fortran compiler is needed (gfortran on macOS)
+install.packages(c("nlmixr2", "ggplot2"), dependencies = TRUE)
 ```
+
+nlmixr2 compiles the models, so a C compiler is needed (on macOS, the Xcode command line tools and gfortran; see the [nlmixr2 installation page](https://nlmixr2.org/)).
 
 Open the scripts in RStudio and run them in order from 01 to 05. The working directory is set from the script location, so no path needs editing.
 
@@ -159,3 +161,5 @@ Open the scripts in RStudio and run them in order from 01 to 05. The working dir
 - Holford NHG (1986), Clinical pharmacokinetics and pharmacodynamics of warfarin. *Clinical Pharmacokinetics* 11:483-504. Source of the dataset and of the initial estimate for `IC50`.
 - Dayneka NL, Garg V, Jusko WJ (1993), Comparison of four basic models of indirect pharmacodynamic responses. *Journal of Pharmacokinetics and Biopharmaceutics* 21:457-478. The four turnover models, of which this project uses inhibition of production.
 - Wajima T, Isbister GK, Duffull SB (2009), A comprehensive model for the humoral coagulation network in humans. *Clinical Pharmacology and Therapeutics* 86:290-298. Mechanistic model of the coagulation network, the QSP alternative to a single `kout`.
+
+Author: Giorgia Ciavolella, 2026
