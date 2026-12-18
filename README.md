@@ -20,6 +20,12 @@ Two features of the data set the model structure:
 
 Plotting the effect against the concentration instead of against time (script 01) gives a loop rather than a single curve. This is the usual signature of an indirect effect.
 
+<p align="center">
+  <img src="Figures/data_cp.png" width="250">
+  <img src="Figures/data_pca.png" width="250">
+  <img src="Figures/data_cp_vs_pca_i.png" width="250">
+</p>
+
 ## Models
 
 Warfarin blocks the synthesis of the vitamin K dependent clotting factors. It does not destroy the factors already circulating, so the clotting activity falls only as the existing factors are degraded. The delay is therefore expected from the mechanism, not just observed in the data.
@@ -87,11 +93,17 @@ In the turnover model the random effects of `IC50` and `kout` were still correla
 
 Visual predictive check, 500 replicates of the study design, in `04_vpc.R`.
 
-The PK check is good: the observed percentiles stay inside the bands of the simulated ones.
+The PK check is good: the observed percentiles stay inside the bands of the simulated ones. 
 
 The PD check is acceptable but shows a systematic pattern. The observed median lies in the upper part of its band up to about 25 h and in the lower part afterwards, and the 95th percentile falls outside its band around 45 to 55 h. The model therefore reproduces the overall shape but not the exact timing of the trough, which is discussed in the limitations.
 
 The individual concentration/effect plots show the model reproduces the loop seen in the raw data.
+
+<p align="center">
+  <img src="Figures/vpc_pk.png" width="250">
+  <img src="Figures/vpc_pca.png" width="250">
+  <img src="Figures/vpc_pca_cp.png" width="250">
+</p>
 
 ## Simulation of dosing regimens
 
@@ -117,6 +129,10 @@ Time to target barely changes with the dose, from 2.0 to 3.6 days, because the o
 change of dose the effect takes days to settle.
 
 Between-subject variability is larger on `IC50` (around 49%) than on clearance, that is, patients differ more in how sensitive they are to the drug than in how fast they clear it. This is the quantitative reason why warfarin is individualised on the measured effect rather than on a PK covariate.
+
+<p align="center">
+  <img src="Figures/dosing_simulation.png" width="250">
+</p>
 
 ## Limitations
 
