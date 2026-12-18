@@ -48,7 +48,7 @@ $$k_{in} = E_0\,k_{out}, \qquad PCA(0) = E_0$$
 
 PCA is produced at a constant rate `kin` and degraded at rate `kout`. The drug reduces the production term. Writing `kin = E0 * kout` keeps the baseline at `E0` when no drug is present, so the baseline is not a free parameter in the differential equation.
 
-The delay is now a property of the system and not of the drug: after a change in production, PCA moves to its new level with a time constant `1/kout`, independently of how fast the concentration changes.
+How fast PCA can respond is set by `kout`, not by the drug: even an instant change in concentration would move PCA only over a time of order `1/kout`.
 
 `Imax` is fixed to 1, that is, complete inhibition of synthesis is assumed possible. It was also estimated: unconstrained it came out slightly above 1, which is outside the physical range, and bounding it in (0,1) with a logit parameterisation gave a worse fit because the optimum sits at the boundary. `IC50` moved together with `Imax` across those runs, so the two are not separately identifiable with single-dose data over this concentration range.
 
@@ -113,16 +113,19 @@ Two results worth noting:
 - 5 mg daily is the best of the four, which is also the standard starting dose in clinical practice. The model was built only on single-dose data from healthy volunteers and was not informed by any dosing guideline, so this is a useful external check.
 - even at the best dose, around 55% of patients fall outside the window. No fixed dose works for everyone, which is why warfarin is dosed by INR monitoring rather than by weight. The simulation reproduces the clinical reason for monitoring.
 
-Time to target barely changes with the dose, from 2.0 to 3.6 days. The onset is governed by the time constants of the system, the elimination half-life of the drug (around 42 h) and the turnover of PCA (half-life around 13 h), not by the size of the dose. The practical consequence is that after a change of dose the effect takes days to settle, so adjusting the dose day by day makes little sense.
+Time to target barely changes with the dose, from 2.0 to 3.6 days, because the onset is set by how slowly the drug is eliminated and how slowly PCA is renewed, not by how much is given. The practical consequence is that after a
+change of dose the effect takes days to settle.
 
 Between-subject variability is larger on `IC50` (around 49%) than on clearance, that is, patients differ more in how sensitive they are to the drug than in how fast they clear it. This is the quantitative reason why warfarin is individualised on the measured effect rather than on a PK covariate.
 
 ## Limitations
 
-- **One `kout` for several clotting factors.** PCA is an aggregate measure of factors II, VII, IX and X, whose half-lives differ widely (around 6 h for VII, 60 h or more for II). A single degradation rate cannot reproduce the sum of processes with different time constants, which is the most likely cause of the systematic pattern in the PD visual predictive check. Separating the factors would mean a mechanistic model of the coagulation network, which is what QSP models of this system do.
-- **Single dose, healthy volunteers.** Extrapolating to repeated dosing assumes the parameters do not change over time and that there is no feedback or tolerance. Nothing in the data can test that.
-- **No genotype.** `CYP2C9` and `VKORC1` variants are the main known sources of variability in warfarin dose requirement, and the dataset contains neither, so part of the unexplained between-subject variability is almost certainly genetic.
-- **Sequential estimation.** The PK uncertainty is not propagated into the PD step, so the PD standard errors are optimistic.
+- **One `kout` for several clotting factors.** PCA is not a single substance: it measures the combined activity of several factors, which disappear from the blood at very different speeds. The model replaces all of them with one degradation rate, so it cannot reproduce a trough that is in reality the sum of several processes with different speeds. This is the most likely reason for the systematic pattern in the PD visual predictive check. Describing the factors separately would mean writing one equation per factor, that is, a model of the coagulation cascade instead of a single aggregate variable.
+- **Single dose, healthy volunteers.** The data follow one dose over a few days, so they say nothing about what happens when the drug is given every day for weeks. The simulation assumes the parameters stay the same over time and
+that the body does not adapt to being treated.
+- **No genotype.** Two genes are known to explain a large part of why different people need very different warfarin doses. The dataset does not contain them, so part of what the model describes as random between-subject variability is in fact genetic. 
+- **Sequential estimation.** The individual PK parameters are carried into the PD step as if they were known exactly, but they are estimates with their own uncertainty. Ignoring it makes the confidence intervals of the PD parameters
+narrower than they really are.
 - **Independent PK and PD random effects in the simulation**, for the same reason: no correlation between them was estimated.
 - **32 subjects.** Covariate exponents were fixed rather than estimated, and no external dataset was used for validation.
 
@@ -155,7 +158,5 @@ Open the scripts in RStudio and run them in order from 01 to 05. The working dir
 ## References
 
 - Holford NHG (1986), Clinical pharmacokinetics and pharmacodynamics of warfarin. *Clinical Pharmacokinetics* 11:483-504. Source of the dataset and of the initial estimate for `IC50`.
-- Dayneka NL, Garg V, Jusko WJ (1993), Comparison of four basic models of indirect pharmacodynamic responses. *Journal of Pharmacokinetics and Biopharmaceutics* 21:457-478. The four turnover models, of which this project uses inhibition of production.
-- Wajima T, Isbister GK, Duffull SB (2009), A comprehensive model for the humoral coagulation network in humans. *Clinical Pharmacology and Therapeutics* 86:290-298. Mechanistic model of the coagulation network, the QSP alternative to a single `kout`.
 
 Author: Giorgia Ciavolella, 2026
