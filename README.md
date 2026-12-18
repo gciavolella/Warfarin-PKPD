@@ -2,7 +2,7 @@
 
 Population PK/PD analysis of the warfarin dataset distributed with `nlmixr2`, and simulation of daily maintenance doses against the clinical target for anticoagulation.
 
-This is a self-directed project, written to learn population PK/PD modelling in R. It follows a first project on [theophylline PK](https://github.com/gciavolella/Theophylline-pk) and adds the pharmacodynamic part: a drug whose effect is delayed with respect to the plasma concentration, which cannot be described by a direct concentration/effect relation.
+This is a self-directed project, written to learn population PK/PD modelling in R. It follows a first project on [theophylline PK](https://github.com/gciavolella/Theophylline-pk) and adds the pharmacodynamic part.
 
 ## Data
 
