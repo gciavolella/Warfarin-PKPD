@@ -18,7 +18,7 @@ Two features of the data set the model structure:
 - the concentration peaks after a few hours and then declines slowly, with a half-life of around two days
 - PCA reaches its minimum around 50 h, long after the concentration peak
 
-Plotting the effect against the concentration instead of against time (script 01) gives a loop rather than a single curve: at the same concentration the effect differs depending on whether the concentration is rising or falling. This is the usual signature of an indirect effect.
+Plotting the effect against the concentration instead of against time (script 01) gives a loop rather than a single curve. This is the usual signature of an indirect effect.
 
 ## Models
 
