@@ -26,29 +26,25 @@ Warfarin blocks the synthesis of the vitamin K dependent clotting factors. It do
 
 ### PK, one compartment with first order absorption
 
-$$
-d(dgut)/dt   = -ka * dgut
-d(dblood)/dt =  ka * dgut - CL * dblood / V
-C = dblood / V
-$$
+$$\frac{dA_{gut}}{dt} = -k_a\,A_{gut}$$
+
+$$\frac{dA_{blood}}{dt} = k_a\,A_{gut} - \frac{CL}{V}\,A_{blood}$$
+
+$$C = \frac{A_{blood}}{V}$$
 
 with a lag time on the absorption. Parameters: `ka` absorption rate constant, `CL` clearance, `V` volume of distribution, `lag` delay before absorption starts.
 
 ### PD, direct effect (tested and rejected)
 
-$$
-PCA = E0 * (1 - Imax * C / (IC50 + C))
-$$
+$$PCA = E_0\left(1 - \frac{I_{max}\,C}{IC_{50} + C}\right)$$
 
 The effect follows the concentration with no delay, so the minimum of PCA is forced to fall at the peak of the concentration. The fit confirmed it does not work (residual error around 12% of PCA, individual profiles clearly off).
 
 ### PD, indirect response (turnover)
 
-$$
-d(PCA)/dt = kin * (1 - Imax * C / (IC50 + C)) - kout * PCA
-kin = E0 * kout
-PCA(0) = E0
-$$
+$$\frac{dPCA}{dt} = k_{in}\left(1 - \frac{I_{max}\,C}{IC_{50}+C}\right) - k_{out}\,PCA$$
+
+$$k_{in} = E_0\,k_{out}, \qquad PCA(0) = E_0$$
 
 PCA is produced at a constant rate `kin` and degraded at rate `kout`. The drug reduces the production term. Writing `kin = E0 * kout` keeps the baseline at `E0` when no drug is present, so the baseline is not a free parameter in the differential equation.
 
