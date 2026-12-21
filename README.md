@@ -23,7 +23,7 @@ Plotting the effect against the concentration instead of against time (script 01
 <p align="center">
   <img src="Figures/data_cp.png" width="250">
   <img src="Figures/data_pca.png" width="250">
-  <img src="Figures/data_cp_vs_pca_i.png" width="250">
+  <img src="Figures/fit_cp_vs_pca_i.png" width="250">
 </p>
 
 ## Models
