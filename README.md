@@ -32,9 +32,9 @@ Warfarin blocks the synthesis of the vitamin K dependent clotting factors. It do
 
 ### PK, one compartment with first order absorption
 
-$$\frac{dA_{gut}}{dt} = -k_a\,A_{gut}$$
+$$\frac{dA_{gut}}{dt} = -k_a\, A_{gut}$$
 
-$$\frac{dA_{blood}}{dt} = k_a\,A_{gut} - \frac{CL}{V}\,A_{blood}$$
+$$\frac{dA_{blood}}{dt} = k_a\; A_{gut} - \frac{CL}{V}\,A_{blood}$$
 
 $$C = \frac{A_{blood}}{V}$$
 
