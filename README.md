@@ -102,7 +102,7 @@ The individual concentration/effect plots show the model reproduces the loop see
 <p align="center">
   <img src="Figures/vpc_pk.png" width="250">
   <img src="Figures/vpc_pca.png" width="250">
-  <img src="Figures/vpc_pca_cp.png" width="250">
+  <img src="Figures/data_cp_vs_pca_i.png" width="250">
 </p>
 
 ## Simulation of dosing regimens
